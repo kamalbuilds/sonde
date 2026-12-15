@@ -1,0 +1,33 @@
+node:1: command not found: _load_nvm
+sysinfo QNX 8.0.0 x86pc 2 cpus 1048063 KB
+16 threads
+PID.TID     PRIO BASE POLICY STATE     BLOCKED PROCESS/THREAD                    BLOCKED ON
+1.3         255  255  IST    INTR      8ms     procnto-smp-instr/ipi_cpu_0       interrupt
+1.4         255  255  IST    INTR      0ms     procnto-smp-instr/ipi_cpu_1       interrupt
+1.5         254  254  IST    INTR      0ms     procnto-smp-instr/clock_cpu_0     interrupt
+1.6         254  254  IST    INTR      7ms     procnto-smp-instr/clock_cpu_1     interrupt
+49157.2     254  254  IST    INTR      275320msdevc-ser8250                      interrupt
+49157.3     254  254  IST    INTR      304075msdevc-ser8250                      interrupt
+65544.3     254  254  IST    INTR      293588msdevb-eide                         interrupt
+65544.5     254  254  IST    INTR      303696msdevb-eide                         interrupt
+552980.2    90   90   FIFO   NANOSLEEP 250ms   rtdemo/watchdog                   timer
+552980.3    80   80   FIFO   RECEIVE   296392msrtdemo/ctrl-loop                  RECEIVE on chid 1
+552980.4    70   70   FIFO   REPLY     1127ms  rtdemo/sensor-poll                REPLY from rtdemo (pid 552980, chid 2)
+552980.5    65   65   FIFO   MUTEX     296084msrtdemo/lock-waiter                sync object 0x3df6c52018, held by tid 10 lock-holder (prio 65, NANOSLEEP)
+552980.6    70   70   FIFO   NANOSLEEP 1127ms  rtdemo/actuator                   timer
+552980.7    55   55   RR     SEM       296392msrtdemo/ipc-bridge                 sync object 0x0
+552980.8    52   52   RR     CONDVAR   296392msrtdemo/event-wait                 sync object 0x3df6c52008
+552980.10   65   30   FIFO   NANOSLEEP 48ms    rtdemo/lock-holder                timer
+{
+ "threads_scanned": 123,
+ "priority_inheritance_active": [
+  "552980.10 rtdemo/lock-holder prio 65 (base 30) NANOSLEEP 218ms on timer"
+ ],
+ "high_priority_blocked": [
+  "552980.4 rtdemo/sensor-poll prio 70 (base 70) REPLY 1297ms on REPLY from rtdemo (pid 552980, chid 2)",
+  "552980.5 rtdemo/lock-waiter prio 65 (base 65) MUTEX 296254ms on sync object 0x3df6c52018, held by tid 10 lock-holder (prio 65, NANOSLEEP)",
+  "552980.7 rtdemo/ipc-bridge prio 55 (base 55) SEM 296562ms on sync object 0x0",
+  "552980.8 rtdemo/event-wait prio 52 (base 52) CONDVAR 296562ms on sync object 0x3df6c52008"
+ ]
+}
+smoke: all assertions passed

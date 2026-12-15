@@ -20,7 +20,7 @@
   },
   {
    "id": "s4",
-   "text": "A harder one. Is anything on this target stuck? The priority analysis tool finds a thread running above its base priority, which is QNX priority inheritance at work, and the high priority threads waiting on locks and servers."
+   "text": "A harder one. Is priority inheritance active, and who holds the lock a high priority thread is waiting on? Sonde reads the mutex owner out of the target, and Claude names the holder, boosted from priority thirty to sixty five."
   },
   {
    "id": "s5",

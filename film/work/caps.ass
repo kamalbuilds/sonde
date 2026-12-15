@@ -1,0 +1,34 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Cap,Helvetica Neue,44,&H00FFFFFF,&H00FFFFFF,&HB0000000,&H00000000,1,0,0,0,100,100,0,0,3,14,0,2,260,260,64,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.25,0:00:03.39,Cap,,0,0,0,,AI coding agents are blind on embedded targets.
+Dialogue: 0,0:00:03.39,0:00:08.88,Cap,,0,0,0,,They can write code for QNX, but they cannot see what the running system is doing.
+Dialogue: 0,0:00:08.88,0:00:10.35,Cap,,0,0,0,,Sonde gives them eyes.
+Dialogue: 0,0:00:11.05,0:00:12.45,Cap,,0,0,0,,This is a real QNX 8.
+Dialogue: 0,0:00:12.45,0:00:14.17,Cap,,0,0,0,,0 machine, booted in QEMU.
+Dialogue: 0,0:00:14.17,0:00:17.21,Cap,,0,0,0,,Native pidin lists a small real-time workload:
+Dialogue: 0,0:00:17.21,0:00:22.38,Cap,,0,0,0,,threads at priorities from thirty to ninety, each in a different kernel state.
+Dialogue: 0,0:00:23.08,0:00:25.13,Cap,,0,0,0,,Sonde has two parts.
+Dialogue: 0,0:00:25.13,0:00:29.23,Cap,,0,0,0,,A daemon in C, built with qcc for QNX 8.
+Dialogue: 0,0:00:29.23,0:00:35.38,Cap,,0,0,0,,0 x86 64, reads the microkernel through procfs devctl calls.
+Dialogue: 0,0:00:35.38,0:00:40.10,Cap,,0,0,0,,And a Node MCP server hands that to any agent.
+Dialogue: 0,0:00:40.80,0:00:41.97,Cap,,0,0,0,,Now Claude Code.
+Dialogue: 0,0:00:41.97,0:00:48.06,Cap,,0,0,0,,The question: which threads run above priority fifty, and what are they blocked on?
+Dialogue: 0,0:00:48.06,0:00:54.74,Cap,,0,0,0,,It calls the qnx threads tool on the live target, and answers from what the kernel reports.
+Dialogue: 0,0:00:55.44,0:00:56.30,Cap,,0,0,0,,A harder one.
+Dialogue: 0,0:00:56.30,0:01:02.40,Cap,,0,0,0,,Is priority inheritance active, and who holds the lock a high priority thread is waiting on?
+Dialogue: 0,0:01:02.40,0:01:05.45,Cap,,0,0,0,,Sonde reads the mutex owner out of the target,
+Dialogue: 0,0:01:05.45,0:01:10.23,Cap,,0,0,0,,and Claude names the holder, boosted from priority thirty to sixty five.
+Dialogue: 0,0:01:10.93,0:01:15.41,Cap,,0,0,0,,Nine tools: threads, processes, scheduling analysis,
+Dialogue: 0,0:01:15.41,0:01:19.97,Cap,,0,0,0,,resource managers with the server behind each device,
+Dialogue: 0,0:01:19.97,0:01:23.85,Cap,,0,0,0,,the system log, memory, commands and signals.
+Dialogue: 0,0:01:23.85,0:01:29.79,Cap,,0,0,0,,Sonde is open source at github dot com slash kamalbuilds slash sonde.

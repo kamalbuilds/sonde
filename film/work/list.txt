@@ -1,0 +1,6 @@
+file '/Users/kamal/Desktop/qnx-hack/sonde/film/work/beat00.mp4'
+file '/Users/kamal/Desktop/qnx-hack/sonde/film/work/beat01.mp4'
+file '/Users/kamal/Desktop/qnx-hack/sonde/film/work/beat02.mp4'
+file '/Users/kamal/Desktop/qnx-hack/sonde/film/work/beat03.mp4'
+file '/Users/kamal/Desktop/qnx-hack/sonde/film/work/beat04.mp4'
+file '/Users/kamal/Desktop/qnx-hack/sonde/film/work/beat05.mp4'

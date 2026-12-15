@@ -92,7 +92,7 @@ One JSON object per line, one reply per line:
 {"ok":true,"threads":[{"pid":372755,"tid":5,"thread_name":"lock-waiter","process":"data/sonde/rtdemo","priority":65,"base_priority":65,"policy":"FIFO","state":"MUTEX","cpu":0,"blocked_ms":52515,"cpu_time_ms":0,"blocked_on":{"kind":"sync","sync":"0x1feca80018"}}],"count":1}
 ```
 
-Ops: ping, sysinfo, processes, threads, resmgrs, slog, exec, signal, file. Any client that speaks TCP can use the daemon directly.
+Ops: ping, sysinfo, processes, threads, resmgrs, slog, file, and (with -w) exec, signal, peek. Any client that speaks TCP can use the daemon directly.
 
 ## License
 
