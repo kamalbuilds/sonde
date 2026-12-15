@@ -1,0 +1,27 @@
+{
+ "engine": "deepgram",
+ "dg_voice": "aura-2-orion-en",
+ "segments": [
+  {
+   "id": "n0",
+   "text": "Claude Code just found the lock holder on a live QNX 8.0 machine: a thread at base priority thirty, boosted to sixty five by priority inheritance, asleep while it holds the mutex.",
+   "cap": "Claude found the mutex holder, boosted from priority 30 to 65, live on QNX 8.0."
+  },
+  {
+   "id": "n1",
+   "text": "Another question: which threads run above priority fifty, and what are they blocked on? Sixteen threads come back, each with its priority, state, and what it waits on."
+  },
+  {
+   "id": "n2",
+   "text": "Native pidin on the same machine agrees. The mutex wait names thread ten as the owner."
+  },
+  {
+   "id": "n3",
+   "text": "Underneath, a C daemon built with qcc for QNX 8.0 reads the microkernel through procfs devctl calls. A Node MCP server hands it to Claude Code, Cursor, or any agent."
+  },
+  {
+   "id": "n4",
+   "text": "Sonde is open source at github dot com slash kamalbuilds slash sonde."
+  }
+ ]
+}

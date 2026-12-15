@@ -1,0 +1,27 @@
+{
+ "vo": "/Users/kamal/Desktop/qnx-hack/sonde/film/vo2.json",
+ "beats": [
+  {
+   "clip": "/Users/kamal/Desktop/qnx-hack/sonde/film/clips/c4.mp4",
+   "ss": 4.2,
+   "vo": "n0"
+  },
+  {
+   "clip": "/Users/kamal/Desktop/qnx-hack/sonde/film/clips/c3.mp4",
+   "ss": 4.2,
+   "vo": "n1"
+  },
+  {
+   "clip": "/Users/kamal/Desktop/qnx-hack/sonde/film/clips/c1.mp4",
+   "vo": "n2"
+  },
+  {
+   "clip": "/Users/kamal/Desktop/qnx-hack/sonde/film/clips/c2.mp4",
+   "vo": "n3"
+  },
+  {
+   "clip": "/Users/kamal/Desktop/qnx-hack/sonde/film/clips/c5.mp4",
+   "vo": "n4"
+  }
+ ]
+}
