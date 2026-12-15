@@ -2,7 +2,7 @@
 
 **Live eyes on a QNX 8.0 target for AI coding agents.**
 
-sonde is a Model Context Protocol server plus a QNX-native C daemon. The daemon (`sonded`) runs on the target, built with `qcc`, and answers newline-delimited JSON over TCP with data read straight from the microkernel: every thread with its effective and base priority, scheduling policy, kernel state and what it is blocked on, resource managers under `/dev` with the process serving each one, the slog2 log, memory, uname, and a command and signal channel. The host side is a zero-dependency Node MCP server, so Claude Code, Cursor or any MCP client can ask the target a question and get the target's answer.
+sonde is a Model Context Protocol server plus a QNX-native C daemon. The daemon (`sonded`) runs on the target, built with `qcc`, and answers newline-delimited JSON over TCP with data read straight from the microkernel: every thread with its effective and base priority, scheduling policy, kernel state and what it is waiting on, resource managers under `/dev` with the process serving each one, the slog2 log, memory, uname, and a command and signal channel. The host side is a zero-dependency Node MCP server, so Claude Code, Cursor or any MCP client can ask the target a question and get the target's answer.
 
 ```
 you> which threads on the target run above priority 50 and what are they blocked on?
@@ -14,7 +14,7 @@ claude> calls qnx_threads {min_priority: 50}
         ...
 ```
 
-The thread rows above are real output from the QEMU x86_64 QNX 8.0 VM in this repo's smoke run.
+The thread rows are excerpts of live output from the QEMU x86_64 QNX 8.0 VM, produced by the smoke run.
 
 ## Tools
 
@@ -70,7 +70,7 @@ The smoke run asserts on real answers: `uname` reports QNX 8.x, the priority fil
 | QNX facility | Where | What it does |
 |---|---|---|
 | `/proc/<pid>/as` + `devctl(DCMD_PROC_TIDSTATUS)` | `daemon/sonded.c` `op_threads` | Walks every thread of every process and reads `debug_thread_t`: priority, real_priority, policy, state, nsec_since_block, cpu. |
-| `debug_thread_t.blocked` union | `emit_blocked` | Decodes why a thread is blocked: connect.pid and chid for SEND and REPLY, channel.chid for RECEIVE, sync.sync for MUTEX and CONDVAR, join and sigwait tids. |
+| `debug_thread_t.blocked` union | `emit_blocked` | Decodes what a thread waits for: connect.pid and chid for SEND and REPLY, channel.chid for RECEIVE, sync.sync for MUTEX and CONDVAR, join and sigwait tids. |
 | `devctl(DCMD_PROC_THREADCTL)` + `_NTO_TCTL_NAME` | `thread_name` | Reads the pthread name of a thread in another process. |
 | `DCMD_PROC_INFO`, `DCMD_PROC_MAPDEBUG_BASE` | `proc_info`, `op_processes` | Process base priority, thread count, memory, CPU time and executable path. |
 | `ConnectServerInfo()` | `op_resmgrs` | Opens each /dev entry and resolves the resource manager's pid and chid, then maps pid to executable. |
