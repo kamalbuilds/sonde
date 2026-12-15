@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "qnx": {
+      "command": "node",
+      "args": [
+        "mcp/sonde-mcp.mjs"
+      ],
+      "env": {
+        "SONDE_HOST": "100.106.238.109",
+        "SONDE_PORT": "7800"
+      }
+    }
+  }
+}

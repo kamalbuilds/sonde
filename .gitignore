@@ -1,0 +1,6 @@
+bin/
+submission/
+.progress/
+node_modules/
+*.cast
+*.gif

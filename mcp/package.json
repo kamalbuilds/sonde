@@ -1,0 +1,10 @@
+{
+  "name": "sonde-mcp",
+  "version": "1.0.0",
+  "description": "MCP server giving AI coding agents live access to a QNX 8.0 target via sonded",
+  "type": "module",
+  "bin": {
+    "sonde-mcp": "sonde-mcp.mjs"
+  },
+  "license": "MIT"
+}
