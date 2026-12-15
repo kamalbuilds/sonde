@@ -71,6 +71,7 @@ The smoke run asserts on real answers: `uname` reports QNX 8.x, the priority fil
 |---|---|---|
 | `/proc/<pid>/as` + `devctl(DCMD_PROC_TIDSTATUS)` | `daemon/sonded.c` `op_threads` | Walks every thread of every process and reads `debug_thread_t`: priority, real_priority, policy, state, nsec_since_block, cpu. |
 | `debug_thread_t.blocked` union | `emit_blocked` | Decodes what a thread waits for: connect.pid and chid for SEND and REPLY, channel.chid for RECEIVE, sync.sync for MUTEX and CONDVAR, join and sigwait tids. |
+| `pread(/proc/<pid>/as)` at the sync address | `emit_mutex_owner` | Reads the owner word of the mutex a thread waits on and resolves the holder thread: name, priority, state. |
 | `devctl(DCMD_PROC_THREADCTL)` + `_NTO_TCTL_NAME` | `thread_name` | Reads the pthread name of a thread in another process. |
 | `DCMD_PROC_INFO`, `DCMD_PROC_MAPDEBUG_BASE` | `proc_info`, `op_processes` | Process base priority, thread count, memory, CPU time and executable path. |
 | `ConnectServerInfo()` | `op_resmgrs` | Opens each /dev entry and resolves the resource manager's pid and chid, then maps pid to executable. |

@@ -34,7 +34,7 @@ function blockedText(b) {
     case 'send_to': return 'SEND to ' + basename(b.server) + ' (pid ' + b.server_pid + ', chid ' + b.chid + ')';
     case 'reply_from': return 'REPLY from ' + basename(b.server) + ' (pid ' + b.server_pid + ', chid ' + b.chid + ')';
     case 'receive': return 'RECEIVE on chid ' + b.chid;
-    case 'sync': return 'sync object ' + b.sync;
+    case 'sync': return 'sync object ' + b.sync + (b.owner_tid ? ', held by tid ' + b.owner_tid + (b.owner_name ? ' ' + b.owner_name : '') + ' (prio ' + b.owner_priority + ', ' + b.owner_state + ')' : '');
     case 'join': return 'join tid ' + b.tid;
     case 'sigwait': return 'sigwait tid ' + b.tid;
     case 'page': return 'page fault pid ' + b.pid + ' @' + b.vaddr;

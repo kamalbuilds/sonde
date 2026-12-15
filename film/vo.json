@@ -1,0 +1,30 @@
+{
+ "engine": "deepgram",
+ "dg_voice": "aura-2-orion-en",
+ "segments": [
+  {
+   "id": "s0",
+   "text": "AI coding agents are blind on embedded targets. They can write code for QNX, but they cannot see what the running system is doing. Sonde gives them eyes."
+  },
+  {
+   "id": "s1",
+   "text": "This is a real QNX 8.0 machine, booted in QEMU. Native pidin lists a small real-time workload: threads at priorities from thirty to ninety, each in a different kernel state."
+  },
+  {
+   "id": "s2",
+   "text": "Sonde has two parts. A daemon in C, built with qcc for QNX 8.0 x86 64, reads the microkernel through procfs devctl calls. And a Node MCP server hands that to any agent."
+  },
+  {
+   "id": "s3",
+   "text": "Now Claude Code. The question: which threads run above priority fifty, and what are they blocked on? It calls the qnx threads tool on the live target, and answers from what the kernel reports."
+  },
+  {
+   "id": "s4",
+   "text": "A harder one. Is anything on this target stuck? The priority analysis tool finds a thread running above its base priority, which is QNX priority inheritance at work, and the high priority threads waiting on locks and servers."
+  },
+  {
+   "id": "s5",
+   "text": "Nine tools: threads, processes, scheduling analysis, resource managers with the server behind each device, the system log, memory, commands and signals. Sonde is open source at github dot com slash kamalbuilds slash sonde."
+  }
+ ]
+}

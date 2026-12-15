@@ -21,7 +21,7 @@ assert.equal(sys.sysname, 'QNX'); assert.match(sys.release, /^8\./);
 console.log('sysinfo', sys.sysname, sys.release, sys.machine, sys.cpus + ' cpus', sys.ram_total_kb + ' KB');
 
 const thr = await tool('qnx_threads', { min_priority: 50 });
-assert.match(thr, /rtdemo\/watchdog/); assert.match(thr, /MUTEX/); assert.match(thr, /RECEIVE on chid/);
+assert.match(thr, /rtdemo\/watchdog/); assert.match(thr, /MUTEX.*held by tid 10 lock-holder/s); assert.match(thr, /RECEIVE on chid/);
 const low = await tool('qnx_threads', { max_priority: 49, name: 'rtdemo' });
 assert.ok(!/rtdemo\/watchdog/.test(low), 'priority filter must exclude watchdog');   // must-fail guard for the filter
 assert.match(low, /rtdemo\/telemetry/);

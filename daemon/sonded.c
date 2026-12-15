@@ -235,7 +235,24 @@ static void thread_name(int fd, unsigned tid, char *out, size_t n)
     if (devctl(fd, DCMD_PROC_THREADCTL, &tc, sizeof tc, NULL) == EOK) snprintf(out, n, "%s", tn->name_buf);
 }
 
-static void emit_blocked(sb_t *o, const debug_thread_t *t)
+/* process-private mutex: owner word at the sync address carries the owner tid in its low 16 bits */
+static void emit_mutex_owner(sb_t *o, int fd, const debug_thread_t *t)
+{
+    unsigned char w[8];
+    unsigned owner;
+    debug_thread_t ot;
+    char nm[128];
+    if (pread(fd, w, sizeof w, (off_t)t->blocked.sync.sync) != (ssize_t)sizeof w) return;
+    memcpy(&owner, w + 4, 4);
+    memset(&ot, 0, sizeof ot);
+    ot.tid = owner & 0xffff;
+    if (ot.tid == 0 || devctl(fd, DCMD_PROC_TIDSTATUS, &ot, sizeof ot, NULL) != EOK || ot.tid != (owner & 0xffff)) return;
+    thread_name(fd, ot.tid, nm, sizeof nm);
+    sb_f(o, ",\"owner_tid\":%d,\"owner_priority\":%d,\"owner_state\":\"%s\",\"owner_name\":", (int)ot.tid, ot.priority, state_name(ot.state));
+    sb_str(o, nm);
+}
+
+static void emit_blocked(sb_t *o, int fd, const debug_thread_t *t)
 {
     sb_lit(o, "\"blocked_on\":");
     switch (t->state) {
@@ -250,7 +267,9 @@ static void emit_blocked(sb_t *o, const debug_thread_t *t)
         sb_f(o, "{\"kind\":\"receive\",\"chid\":%d}", (int)t->blocked.channel.chid);
         break;
     case STATE_MUTEX: case STATE_CONDVAR: case STATE_SEM:
-        sb_f(o, "{\"kind\":\"sync\",\"sync\":\"0x%llx\"}", (unsigned long long)t->blocked.sync.sync);
+        sb_f(o, "{\"kind\":\"sync\",\"sync\":\"0x%llx\"", (unsigned long long)t->blocked.sync.sync);
+        if (t->state == STATE_MUTEX) emit_mutex_owner(o, fd, t);
+        sb_lit(o, "}");
         break;
     case STATE_JOIN:
         sb_f(o, "{\"kind\":\"join\",\"tid\":%d}", (int)t->blocked.join.tid);
@@ -343,7 +362,7 @@ static void op_threads(const char *req, sb_t *o)
                      st.priority, st.real_priority, policy_name(st.policy), sn, st.last_cpu,
                      (unsigned long long)(st.nsec_since_block / 1000000),
                      (unsigned long long)(st.sutime / 1000000));
-                emit_blocked(o, &st);
+                emit_blocked(o, fd, &st);
                 sb_lit(o, "}");
             }
             st.tid++;
@@ -515,6 +534,26 @@ static void op_signal(const char *req, sb_t *o)
     sb_f(o, "\"signalled\":%ld,\"signal\":%ld", pid, sig);
 }
 
+static void op_peek(const char *req, sb_t *o)
+{
+    long pid = req_int(req, "pid", 0), len = req_int(req, "len", 16);
+    char addr[32] = "";
+    unsigned char buf[256];
+    int fd;
+    ssize_t k;
+    req_str(req, "addr", addr, sizeof addr);
+    if (!g_write_ok) { sb_lit(o, "\"error\":\"peek disabled, start sonded with -w\""); return; }
+    if (len < 1 || len > (long)sizeof buf) len = 16;
+    fd = proc_open((pid_t)pid);
+    if (fd < 0) { sb_lit(o, "\"error\":\"no such pid\""); return; }
+    k = pread(fd, buf, (size_t)len, (off_t)strtoull(addr, NULL, 0));
+    close(fd);
+    if (k < 0) { sb_f(o, "\"error\":\"read: %s\"", strerror(errno)); return; }
+    sb_lit(o, "\"hex\":\"");
+    for (ssize_t i = 0; i < k; i++) sb_f(o, "%02x", buf[i]);
+    sb_lit(o, "\"");
+}
+
 static void op_file(const char *req, sb_t *o)
 {
     char path[256], buf[8192];
@@ -552,6 +591,7 @@ static void handle(const char *req, sb_t *o)
         else if (!strcmp(op, "exec")) op_exec(req, o);
         else if (!strcmp(op, "signal")) op_signal(req, o);
         else if (!strcmp(op, "file")) op_file(req, o);
+        else if (!strcmp(op, "peek")) op_peek(req, o);
         else { o->n = mark; sb_lit(o, "\"ok\":false,\"error\":\"unknown op\""); }
         if (strstr(o->p + mark, "\"error\":") && !strstr(o->p + mark, "\"ok\":false"))
             memcpy(o->p + mark + 5, "false", 5);
